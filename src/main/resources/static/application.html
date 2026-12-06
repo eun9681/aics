@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>융합실 사용 신청 | AICS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="application.css">
+    <script src="application.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>
+            <a href="index.html">
+                AICS
+            </a>
+        </h1>
+        <nav aria-label="주 메뉴">
+            <ul class="mainMeun">
+                <li>
+                    <a href="#">사용</a>
+                    <ul class="subMeun">
+                        <li><a href="application.html">사용 신청</a></li>
+                        <li><a href="Usage.html">사용 현황</a></li>
+                        <li><a href="checkout.html">퇴실</a></li>
+                    </ul>
+                </li>
+                <li><a href="inquiry.html">문의</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>융합실 사용 신청</h1>
+        <div class="layout">
+            <aside>
+                <h2>기본 수칙</h2>
+                <p>방과 후 사용을 원하는 학생은 오픈채팅방의 기존 신청 정보 뒤에 이어서 아래 형식으로 작성해 주세요.</p>
+                <div class="example">
+                    <p><strong>작성 형식</strong> 순번 학년 반 번호 이름, 사용시간</p>
+                    <p><strong>예시</strong><br>1. 10525 박OO, 5:00~7:00<br>2. 20526 김OO, 4:30~9:00</p>
+                </div>
+                <ol>
+                    <li>하루 최대 이용 인원은 20명입니다. 순번이 20번에 도달하면 그날 신청은 마감됩니다.</li>
+                    <li>AI융합실에는 음식물과 음료를 반입할 수 없습니다.</li>
+                    <li>마지막으로 나가는 학생은 융합실을 정리한 뒤 실내 전체 사진을 찍어 오픈채팅방에 올리고 퇴실합니다.</li>
+                    <li>수요일에 프로그램을 운영하는 경우 오후 4시 이후부터 사용할 수 있습니다.</li>
+                </ol>
+            </aside>
+            <form>
+                <h2>신청서</h2>
+                <label>신청자 이름
+                    <input name="applicantName" maxlength="50" autocomplete="name" required>
+                </label>
+                <label>학번
+                    <input name="studentNumber" inputmode="numeric" pattern="[0-9]{5}" maxlength="5"
+                           placeholder="예: 10525" required>
+                </label>
+                <label>사용 희망일
+                    <input name="visitDate" type="date" required>
+                </label>
+                <div class="times">
+                    <div>
+                        <label>시작 시간
+                            <input name="startTime" type="time" required>
+                        </label>
+                    </div>
+                    <div>
+                        <label>종료 시간
+                            <input name="endTime" type="time" required>
+                        </label>
+                    </div>
+                </div>
+                <label>사용 목적
+                    <textarea name="purpose" rows="4" maxlength="500" required></textarea>
+                </label>
+                <button type="submit">신청서 제출</button>
+                <p class="status" role="status"></p>
+            </form>
+        </div>
+    </main>
+    <footer>Copyright &copy;2026 서울디지텍고등학교 인공지능융합실. All rights reserved.</footer>
+</body>
+</html>

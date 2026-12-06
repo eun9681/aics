@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>융합실 문의 | AICS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="inquiry.css">
+    <script src="inquiry.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>
+            <a href="index.html">
+                AICS
+            </a>
+        </h1>
+        <nav aria-label="주 메뉴">
+            <ul class="mainMeun">
+                <li>
+                    <a href="#">사용</a>
+                    <ul class="subMeun">
+                        <li><a href="application.html">사용 신청</a></li>
+                        <li><a href="Usage.html">사용 현황</a></li>
+                        <li><a href="checkout.html">퇴실</a></li>
+                    </ul>
+                </li>
+                <li><a href="inquiry.html">문의</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>융합실 문의</h1>
+        <p class="intro">융합실 이용에 대해 질문하면 AI가 안내문을 검색해 답변합니다.</p>
+        <form>
+            <label>문의 내용
+                <textarea name="content" rows="6" maxlength="500" required
+                          placeholder="예: 사용 신청에 어떤 정보가 필요한가요?"></textarea>
+            </label>
+            <button type="submit">문의글 등록</button>
+            <p class="status" role="status"></p>
+        </form>
+        <article hidden>
+            <h2 tabindex="-1">AI 답변</h2>
+            <p class="answer"></p>
+            <div class="sources" hidden>
+                <h3>참고한 안내문</h3>
+                <ul></ul>
+            </div>
+        </article>
+    </main>
+    <footer>Copyright &copy;2026 서울디지텍고등학교 인공지능융합실. All rights reserved.</footer>
+</body>
+</html>

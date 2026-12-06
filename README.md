@@ -1,13 +1,26 @@
 # school-spring-ai-study
 
-학교 안내 도우미를 MVC·MySQL·Spring AI·RAG 순서로 만들고, 5일차 과제로 익명 댓글을 추가하는 수업 코드입니다.
+## 인공지능 융합실 실행
 
-- [DB 설치·연결과 브랜치 기준](DB-연결.md)
-- [단계별 HTML·JS와 전후 비교](퍼블리싱/README.md)
-- [검증 기록](검증.md)
+MySQL에서 데이터베이스를 만들고, MySQL과 Ollama를 실행합니다.
 
-`01-main`은 DB 없는 기본 프로젝트, `02-spring-mvc-crud`는 메모리 등록·조회·입력 검증·ApiErrorHandler 완성본입니다. `03-spring-ai`는 AI 연결 전, `04-rag`는 RAG 연결 전, `05-tts-portfolio`는 5일차 익명 댓글 과제 시작 상태이며(브랜치 이름의 tts는 이전 계획의 이름이고 TTS는 다루지 않음) `06-result`는 최종본입니다.
+```sql
+CREATE DATABASE IF NOT EXISTS school_ai CHARACTER SET utf8mb4;
+```
 
-03~06 실행 전 DB 안내에 따라 MySQL을 준비하고 application.yaml에 root 비밀번호를 입력하세요. Spring 서버 포트는 **8081**입니다. 04 이후는 Ollama, 05 이후는 임베딩 모델도 필요합니다. Gemini는 선택 강사 시연입니다.
+PowerShell에서 아래 명령을 실행하고 브라우저에서 [융합실 화면](http://localhost:8081/)을 엽니다.
+기본 DB 계정은 `root` 설정
+MySQL의 실제 비밀번호는 git에 추가하지 않습니다.
 
-코드를 변경했다면 커밋한 뒤 브랜치를 전환하세요. 02의 질문은 메모리에 저장되어 재시작하면 사라집니다. 03~06의 질문·답변은 MySQL에 저장되며 서버 재시작 후에도 유지됩니다. RAG 단계는 검색 근거도 함께 저장하고, 06은 익명 댓글도 저장합니다.
+```powershell
+ollama pull qwen2.5:3b
+ollama pull bge-m3
+$dbPassword = Read-Host 'root' -AsSecureString
+$env:AICS_DB_PASSWORD = [System.Net.NetworkCredential]::new('', $dbPassword).Password
+.\gradlew.bat bootRun
+```
+
+- 사용 신청은 이름, 희망일, 시작·종료 시간, 목적을 받아 MySQL에 저장하고 접수 번호를 반환합니다.
+- 융합실 문의는 `src/main/resources/school-notice.txt`를 문단별로 검색하고, 답변과 참고한 안내문을 저장합니다. 첫 문의 때 안내문을 임베딩합니다.
+- 실제 학교 안내를 추가할 때는 안내문에 `## 제목`과 본문을 빈 줄로 구분해 작성한 뒤 앱을 재실행합니다. 기본 자료에는 신청 화면 사용법과 담당자 확인 안내가 들어 있습니다.
+- 화면은 `src/main/resources/static`에 있으며, API는 `POST /api/room-applications`와 `POST /api/inquiries`를 사용합니다.

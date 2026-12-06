@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>융합실 퇴실 | AICS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="application.css">
+    <script src="checkout.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>
+            <a href="index.html">
+                AICS
+            </a>
+        </h1>
+        <nav aria-label="주 메뉴">
+            <ul class="mainMeun">
+                <li>
+                    <a href="#">사용</a>
+                    <ul class="subMeun">
+                        <li><a href="application.html">사용 신청</a></li>
+                        <li><a href="Usage.html">사용 현황</a></li>
+                        <li><a href="checkout.html">퇴실</a></li>
+                    </ul>
+                </li>
+                <li><a href="inquiry.html">문의</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="checkout">
+        <h1>퇴실 사진 등록</h1>
+        <form name="search">
+            <label>학번
+                <input name="studentNumber" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required>
+            </label>
+            <button type="submit">신청 찾기</button>
+        </form>
+        <p class="status" role="status"></p>
+        <form name="upload" enctype="multipart/form-data" hidden>
+            <label>사용 날짜와 시간
+                <select name="applicationId" required></select>
+            </label>
+            <label>융합실 전체 사진 (JPG 또는 PNG, 최대 8MB)
+                <input name="photo" type="file" accept="image/jpeg,image/png" capture="environment" required>
+            </label>
+            <button type="submit">사진 등록</button>
+        </form>
+    </main>
+    <footer>Copyright &copy;2026 서울디지텍고등학교 인공지능융합실. All rights reserved.</footer>
+</body>
+</html>

@@ -1,5 +1,44 @@
 spring:
   application:
     name: rag
+  servlet:
+    multipart:
+      max-file-size: 8MB
+      max-request-size: 9MB
+  datasource:
+    url: ${AICS_DB_URL:jdbc:mysql://localhost:3306/school_ai?connectionTimeZone=Asia/Seoul}
+    username: root
+    password: '${AICS_DB_PASSWORD}'
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+  http:
+    client:
+      connect-timeout: 5s
+      read-timeout: 120s
+  ai:
+    model:
+      chat: ollama
+      embedding: ollama
+    retry:
+      max-attempts: 1
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      init:
+        pull-model-strategy: never
+      chat:
+        model: ${AICS_CHAT_MODEL:qwen2.5:3b}
+        temperature: 0.1
+        num-predict: 400
+      embedding:
+        model: ${AICS_EMBEDDING_MODEL:bge-m3}
 server:
   port: 8081
+app:
+  system-prompt: >-
+    서울디지텍고등학교 인공지능 융합실 문의에 한국어 존댓말로 답한다.
+    안내문으로 확인할 수 없는 운영시간, 승인 여부, 장비 등은 담당자에게 확인하도록 안내한다.
+  rag:
+    similarity-threshold: 0.50
+    top-k: 3

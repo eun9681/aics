@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>융합실 사용 현황</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="Usage.css">
+    <script src="script.js" defer></script>
+    <script src="Usage.js" defer></script>
+</head>
+<body>
+    <div class="wrap">
+        <header>
+            <h1>
+                <a href="index.html">
+                    AICS
+                </a>
+            </h1>
+            <nav aria-label="주 메뉴">
+                <ul class="mainMeun">
+                    <li>
+                        <a href="#">사용</a>
+                        <ul class="subMeun">
+                            <li><a href="application.html">사용 신청</a></li>
+                            <li><a href="Usage.html">사용 현황</a></li>
+                            <li><a href="checkout.html">퇴실</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="inquiry.html">문의</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <h1>융합실 사용 현황</h1>
+            <p class="people">
+                현재 시간대 신청 인원 <strong>조회 중</strong>
+            </p>
+            <h2>사용 신청 내역</h2>
+            <form>
+                <label>사용 날짜 <input type="date" name="date" required></label>
+                <button type="submit">조회</button>
+            </form>
+            <p role="status"></p>
+            <table>
+                <thead>
+                <tr>
+                    <th scope="col">시작 시간</th>
+                    <th scope="col">종료 시간</th>
+                    <th scope="col">퇴실 사진</th>
+                </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </main>
+        <footer>Copyright &copy;2026 서울디지텍고등학교 인공지능융합실. All rights reserved.</footer>
+    </div>
+</body>
+</html>
