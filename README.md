@@ -1,6 +1,4 @@
-# school-spring-ai-study
-
-## 인공지능 융합실 실행
+# 인공지능 융합실 실행
 
 MySQL에서 데이터베이스를 만들고, MySQL과 Ollama를 실행합니다.
 
